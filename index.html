@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Battle Royale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+  <!-- ===== LOADING / START SCREEN ===== -->
+  <div id="loading-screen">
+    <div class="scanlines"></div>
+    <div class="loading-content">
+      <div class="title-block">
+        <div class="title-tag">CLASSIFIED OPERATION</div>
+        <h1 class="game-title">MINI<br>BATTLE<br>ROYALE</h1>
+        <p class="subtitle">Fight · Survive · Win</p>
+      </div>
+
+      <div class="controls-panel">
+        <div class="controls-header">CONTROLS</div>
+        <div class="controls-grid">
+          <div class="ctrl"><kbd>W A S D</kbd><span>Move</span></div>
+          <div class="ctrl"><kbd>MOUSE</kbd><span>Look Around</span></div>
+          <div class="ctrl"><kbd>LMB</kbd><span>Shoot</span></div>
+          <div class="ctrl"><kbd>RMB</kbd><span>Aim Down Sights</span></div>
+          <div class="ctrl"><kbd>R</kbd><span>Reload</span></div>
+          <div class="ctrl"><kbd>WALK</kbd><span>Pick Up Loot</span></div>
+        </div>
+      </div>
+
+      <button id="start-btn">
+        <span class="btn-text">START GAME</span>
+        <span class="btn-glow"></span>
+      </button>
+
+      <div class="objective">OBJECTIVE: ELIMINATE ALL 8 ENEMIES</div>
+    </div>
+  </div>
+
+  <!-- ===== CLICK TO PLAY OVERLAY (after game starts, before pointer lock) ===== -->
+  <div id="click-overlay" style="display:none">
+    <div class="click-msg">
+      <div class="click-icon">⊕</div>
+      <p>CLICK TO CAPTURE MOUSE</p>
+      <small>ESC to release</small>
+    </div>
+  </div>
+
+  <!-- ===== HUD ===== -->
+  <div id="hud" style="display:none">
+
+    <!-- Health Bar -->
+    <div id="health-panel">
+      <div class="panel-label">HEALTH</div>
+      <div id="health-bar-track">
+        <div id="health-bar-fill"></div>
+        <span id="health-value">100</span>
+      </div>
+    </div>
+
+    <!-- Ammo Display -->
+    <div id="ammo-panel">
+      <div class="panel-label">AMMO</div>
+      <div id="ammo-display">
+        <span id="ammo-mag">30</span>
+        <span class="ammo-divider">/</span>
+        <span id="ammo-reserve">90</span>
+      </div>
+    </div>
+
+    <!-- Enemy Counter -->
+    <div id="enemies-panel">
+      <div class="panel-label">ENEMIES ALIVE</div>
+      <div id="enemies-count">8</div>
+    </div>
+
+    <!-- Crosshair -->
+    <div id="crosshair">
+      <div class="ch-line ch-left"></div>
+      <div class="ch-line ch-right"></div>
+      <div class="ch-line ch-top"></div>
+      <div class="ch-line ch-bottom"></div>
+      <div class="ch-dot"></div>
+    </div>
+
+    <!-- Reload Indicator -->
+    <div id="reload-bar" style="display:none">
+      <div class="reload-label">RELOADING</div>
+      <div id="reload-track">
+        <div id="reload-fill"></div>
+      </div>
+    </div>
+
+    <!-- Kill Feed -->
+    <div id="kill-feed"></div>
+
+    <!-- Pickup Notification -->
+    <div id="pickup-msg"></div>
+
+    <!-- Damage Overlay -->
+    <div id="damage-overlay"></div>
+
+    <!-- Hit Marker -->
+    <div id="hit-marker" style="display:none">✕</div>
+
+    <!-- Low Ammo Warning -->
+    <div id="ammo-warning" style="display:none">LOW AMMO</div>
+
+  </div>
+
+  <!-- ===== VICTORY SCREEN ===== -->
+  <div id="victory-screen" style="display:none">
+    <div class="end-panel victory-panel">
+      <div class="end-icon">🏆</div>
+      <div class="end-title-top">WINNER WINNER</div>
+      <div class="end-title-bottom">CHICKEN DINNER</div>
+      <div class="end-divider"></div>
+      <p class="end-sub">All enemies eliminated. You are the last one standing.</p>
+      <button class="restart-btn" id="victory-restart">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <!-- ===== DEFEAT SCREEN ===== -->
+  <div id="defeat-screen" style="display:none">
+    <div class="end-panel defeat-panel">
+      <div class="end-icon">💀</div>
+      <div class="end-title-top" style="color:#f44336">ELIMINATED</div>
+      <div class="end-divider" style="background:#f44336"></div>
+      <p class="end-sub">You were taken down. Try again.</p>
+      <button class="restart-btn" id="defeat-restart">TRY AGAIN</button>
+    </div>
+  </div>
+
+  <!-- Three.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Game modules (load order matters) -->
+  <script src="scripts/audio.js"></script>
+  <script src="scripts/ui.js"></script>
+  <script src="scripts/weapon.js"></script>
+  <script src="scripts/loot.js"></script>
+  <script src="scripts/map.js"></script>
+  <script src="scripts/enemy.js"></script>
+  <script src="scripts/player.js"></script>
+  <script src="scripts/main.js"></script>
+
+</body>
+</html>
